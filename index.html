@@ -47,6 +47,14 @@
       padding: 3.5rem 0;
       background: #f5f5f7;
     }
+    .hero-field {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
     .hero-wash { position: absolute; inset: -18%; z-index: 0; pointer-events: none; }
     .hero-wash span {
       position: absolute;
@@ -81,13 +89,14 @@
       gap: 2.75rem;
       align-items: center;
     }
+    .hero-copy { max-width: 36rem; container-type: inline-size; }
     .hero-title {
-      font-size: clamp(3.1rem, 6vw, 5.6rem);
+      font-size: clamp(2.15rem, 9.2cqi, 4.5rem);
       line-height: 0.98;
       letter-spacing: -0.045em;
       font-weight: 600;
     }
-    .hero-copy { max-width: 36rem; }
+    .hero-title span { display: block; white-space: nowrap; }
     .hero-facts {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -309,12 +318,13 @@
         <span></span>
         <span></span>
       </div>
+      <canvas class="hero-field" aria-hidden="true"></canvas>
       <div class="container hero-stage-inner">
         <div class="hero-copy">
-          <p class="eyebrow mb-3">Hi, I'm PJ · Quezon City, PH</p>
-          <h1 class="hero-title mb-4">Paolo Jhay<br>Petinez Landicho</h1>
-          <p class="fs-5 mb-3">IT professional who turns designs into responsive, user-friendly websites, backed by years of real-world IT support.</p>
-          <p class="text-body-secondary mb-4">
+          <p class="eyebrow mb-3">Hi, I'm PJ</p>
+          <h1 class="hero-title mb-4"><span>Paolo Jhay</span><span>Petinez Landicho</span></h1>
+          <p class="fs-5 mb-3">I shape design into responsive websites, with years of IT support behind the work.</p>
+          <p class="fs-5 mb-4">
             I write mostly frontend code for web development, a developer in the making.
             I'm also a casual hooper, a mediocre barista, a sneakerhead enthusiast, and an occasional one-man choir vocalist.
             Most of the time I do these things in Quezon City.
@@ -819,26 +829,104 @@
       const stage = document.querySelector(".hero-stage");
       const portrait = document.querySelector(".hero-portrait");
       const wash = document.querySelector(".hero-wash");
-      if (finePointer.matches && stage && portrait && wash) {
+      const field = document.querySelector(".hero-field");
+      const pointer = { x: -9999, y: -9999, active: false };
+      if (stage && portrait && wash) {
         stage.addEventListener("pointermove", (event) => {
           const rect = stage.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - 0.5;
-          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          pointer.x = event.clientX - rect.left;
+          pointer.y = event.clientY - rect.top;
+          pointer.active = true;
+          if (!finePointer.matches) return;
+          const x = pointer.x / rect.width - 0.5;
+          const y = pointer.y / rect.height - 0.5;
           portrait.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
           portrait.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
           wash.style.setProperty("--mx", `${(-x * 22).toFixed(1)}px`);
           wash.style.setProperty("--my", `${(-y * 16).toFixed(1)}px`);
-          stage.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-          stage.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+          stage.style.setProperty("--spot-x", `${pointer.x}px`);
+          stage.style.setProperty("--spot-y", `${pointer.y}px`);
           stage.classList.add("is-lit");
         });
         stage.addEventListener("pointerleave", () => {
+          pointer.active = false;
           portrait.style.setProperty("--rx", "0deg");
           portrait.style.setProperty("--ry", "0deg");
           wash.style.setProperty("--mx", "0px");
           wash.style.setProperty("--my", "0px");
           stage.classList.remove("is-lit");
         });
+      }
+
+      if (field && stage) {
+        const context = field.getContext("2d");
+        let visible = true;
+        let marks = [];
+
+        function layoutField() {
+          const rect = stage.getBoundingClientRect();
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          field.width = Math.max(1, Math.round(rect.width * ratio));
+          field.height = Math.max(1, Math.round(rect.height * ratio));
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          const gap = rect.width < 700 ? 44 : 54;
+          marks = [];
+          for (let y = gap / 2; y < rect.height; y += gap) {
+            for (let x = gap / 2; x < rect.width; x += gap) {
+              marks.push({ x, y, base: Math.random() * Math.PI });
+            }
+          }
+        }
+
+        function drawField(time) {
+          requestAnimationFrame(drawField);
+          if (!visible || document.hidden) return;
+          const width = stage.clientWidth;
+          const height = stage.clientHeight;
+          context.clearRect(0, 0, width, height);
+          context.lineCap = "round";
+          context.lineWidth = 1.2;
+          const seconds = time * 0.001;
+          const stageRect = stage.getBoundingClientRect();
+          const clearZones = [".hero-copy", ".hero-portrait"].map((selector) => {
+            const element = document.querySelector(selector);
+            if (!element) return null;
+            const box = element.getBoundingClientRect();
+            return {
+              left: box.left - stageRect.left - 18,
+              top: box.top - stageRect.top - 18,
+              right: box.right - stageRect.left + 18,
+              bottom: box.bottom - stageRect.top + 18
+            };
+          }).filter(Boolean);
+          for (const mark of marks) {
+            if (clearZones.some((zone) => mark.x > zone.left && mark.x < zone.right && mark.y > zone.top && mark.y < zone.bottom)) continue;
+            let angle = mark.base + Math.sin(seconds * 0.55 + mark.base) * 0.45;
+            let length = 10;
+            let alpha = 0.2;
+            if (pointer.active) {
+              const dx = pointer.x - mark.x;
+              const dy = pointer.y - mark.y;
+              const distance = Math.hypot(dx, dy) || 1;
+              const influence = Math.max(0, 1 - distance / 260);
+              angle = angle * (1 - influence) + Math.atan2(dy, dx) * influence;
+              length += influence * 12;
+              alpha += influence * 0.45;
+            }
+            context.strokeStyle = `rgba(29, 29, 31, ${alpha.toFixed(3)})`;
+            context.beginPath();
+            context.moveTo(mark.x - Math.cos(angle) * length, mark.y - Math.sin(angle) * length);
+            context.lineTo(mark.x + Math.cos(angle) * length, mark.y + Math.sin(angle) * length);
+            context.stroke();
+          }
+        }
+
+        layoutField();
+        window.addEventListener("resize", layoutField);
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+        }).observe(stage);
+        requestAnimationFrame(drawField);
       }
     }
 
