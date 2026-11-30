@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,738 +8,634 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #1d1d1f;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .display-3, .display-5, .display-6 { letter-spacing: -0.022em; }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #6e6e73;
+    }
+    .band { background: #f5f5f7; }
+    .hairline { border-color: #d2d2d7 !important; }
+    .chip {
+      display: inline-block;
+      background: #fff;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+      border-radius: 980px;
+      font-weight: 400;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      padding: 0.35rem 0.7rem;
+    }
+    .portrait { border: 1px solid #d2d2d7 !important; }
+    .measure { max-width: 40rem; }
+    .hero-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: calc(100svh - 4.25rem);
+      padding: 3.5rem 0;
+      background: #f5f5f7;
+    }
+    .hero-wash { position: absolute; inset: -18%; z-index: 0; pointer-events: none; }
+    .hero-wash span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      animation: heroDrift 24s ease-in-out infinite;
+    }
+    .hero-wash span:nth-child(1) {
+      width: 48rem; height: 48rem; left: -12%; top: -28%;
+      background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0) 68%);
+    }
+    .hero-wash span:nth-child(2) {
+      width: 38rem; height: 38rem; right: -14%; bottom: -30%;
+      background: radial-gradient(circle, #e4e4e9 0%, rgba(228, 228, 233, 0) 70%);
+      animation-duration: 30s;
+      animation-delay: -9s;
+    }
+    .hero-wash span:nth-child(3) {
+      width: 24rem; height: 24rem; left: 32%; top: 18%;
+      background: radial-gradient(circle, #d8d8de 0%, rgba(216, 216, 222, 0) 70%);
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+    @keyframes heroDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(5%, 7%, 0) scale(1.1); }
+    }
+    .hero-stage-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 2.75rem;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(3.1rem, 6vw, 5.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 600;
+    }
+    .hero-copy { max-width: 36rem; }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem 1.5rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #d2d2d7;
+      max-width: 32rem;
+    }
+    .hero-facts p { margin: 0; }
+    .hero-portrait {
+      position: relative;
+      width: min(22rem, 78vw);
+      margin-inline: auto;
+    }
+    .hero-portrait img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 50%;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+    }
+    .hero-ring {
+      position: absolute;
+      inset: -7%;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 29, 31, 0.16);
+      animation: heroSpin 32s linear infinite;
+    }
+    .hero-ring::after {
+      content: "";
+      position: absolute;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #1d1d1f;
+      top: 6%;
+      left: calc(50% - 0.275rem);
+    }
+    @keyframes heroSpin { to { transform: rotate(360deg); } }
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(28rem circle at var(--spot-x, 72%) var(--spot-y, 42%), rgba(255, 255, 255, 0.85), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .hero-stage.is-lit::after { opacity: 1; }
+    .hero-wash { translate: var(--mx, 0) var(--my, 0); transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-portrait {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-links a {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0 1px;
+      transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-links a:hover { background-size: 100% 1px; text-decoration: none; }
+    #navbar .nav-link { position: relative; }
+    #navbar .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.2rem;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #navbar .nav-link:hover::after,
+    #navbar .nav-link.active::after { transform: scaleX(1); }
+    .btn-dark:hover, .btn-outline-dark:hover { translate: 0 -2px; }
+    .job::before, .year-item::before { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .job:hover::before { transform: scale(1.7); }
+    .hero-links a { text-decoration: none; }
+    .stat-grid > div { padding-bottom: 0.25rem; }
+    .gallery-grid { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.25rem; }
+    .gallery-grid > .btn { width: 8.5rem; flex: 0 0 auto; }
+    main .container, footer .container { max-width: 74rem; }
+    .stat-grid, .bring-grid, .subject-grid { display: grid; }
+    .stat-grid { grid-template-columns: 1fr 1fr; border-top: 1px solid #d2d2d7; }
+    .stat-grid > div { padding-top: 1.15rem; }
+    .bring-grid { gap: 2rem; }
+    .subject-grid > div { border-top: 1px solid #d2d2d7; padding: 1.2rem 1.25rem 1.2rem 0; }
+    .skill-row { border-top: 1px solid #d2d2d7; padding-top: 1.15rem; }
+    .skill-row + .skill-row { margin-top: 1.15rem; }
+    .story-split { display: grid; gap: 2.5rem; }
+    .timeline { position: relative; margin-left: 0.35rem; padding-left: 1.75rem; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      bottom: 0.4rem;
+      width: 1px;
+      background: #d2d2d7;
+    }
+    .job, .year-item { position: relative; }
+    .job { padding-bottom: 3.25rem; }
+    .job::before, .year-item::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1d1d1f;
+      left: calc(-1.75rem - 4px);
+      top: 0.4rem;
+    }
+    .year-item + .year-item { margin-top: 1.35rem; }
+    .figure-frame { border-radius: 1.25rem; overflow: hidden; background: #f5f5f7; margin-top: 1.25rem; }
+    .figure-frame .ratio { --bs-aspect-ratio: 42.857%; }
+    .goal-line { display: grid; gap: 0.4rem 2rem; border-top: 1px solid #d2d2d7; padding-top: 1.5rem; }
+    .goal-line + .goal-line { margin-top: 1.5rem; }
+    .contact-band { background: #1d1d1f; color: #f5f5f7; }
+    .contact-band .eyebrow { color: #a1a1a6; }
+    .contact-band .btn-dark { background: #fff; color: #1d1d1f; border-color: #fff; }
+    .contact-band .btn-dark:hover { background: #e8e8ed; border-color: #e8e8ed; color: #1d1d1f; }
+    .contact-band .btn-outline-dark { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+    .contact-band .btn-outline-dark:hover { background: #fff; border-color: #fff; color: #1d1d1f; }
+    @media (min-width: 768px) {
+      .hero-facts { grid-template-columns: repeat(4, auto); }
+      .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stat-grid > div + div { border-left: 1px solid #d2d2d7; padding-left: 1.25rem; }
+      .bring-grid, .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+      .goal-line { grid-template-columns: 7.5rem minmax(0, 1fr); align-items: start; }
+    }
+    @media (min-width: 992px) {
+      .bring-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .story-split { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: start; }
+      .story-sticky { position: sticky; top: 5.5rem; }
+      .hero-stage-inner { grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.85fr); gap: 3rem; }
+      .hero-portrait { width: min(28rem, 42vw); margin-inline: 0 0; justify-self: end; }
+    }
+    #navbar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+    #navbar .container { max-width: 74rem; }
+    #navbar .navbar-brand { letter-spacing: -0.03em; color: #1d1d1f; }
+    #navbar .nav-link { color: #6e6e73; font-size: 0.8125rem; }
+    #navbar .nav-link:hover, #navbar .nav-link.active { color: #1d1d1f; }
+    .btn-dark, .btn-outline-dark { border-radius: 980px; }
+    .btn-dark { background: #1d1d1f; border-color: #1d1d1f; }
+    .btn-dark:hover { background: #424245; border-color: #424245; }
+    .btn-outline-dark { color: #1d1d1f; border-color: #d2d2d7; }
+    .btn-outline-dark:hover { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+    html { scroll-behavior: smooth; }
+    .btn, .chip, #navbar .nav-link, .portrait-lg, .figure-frame img, .gallery-grid img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .portrait-lg:hover { transform: scale(1.035); }
+    .figure-frame img, .gallery-grid img { transform: scale(1); }
+    .figure-frame:hover img, .gallery-grid .btn:hover img { transform: scale(1.045); }
+    .chip:hover { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+    .reveal {
+      opacity: 0;
+      translate: 0 16px;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in { opacity: 1; translate: 0 0; }
+    .stat-grid > .reveal:nth-child(2),
+    .bring-grid > .reveal:nth-child(2) { transition-delay: 0.08s; }
+    .stat-grid > .reveal:nth-child(3),
+    .bring-grid > .reveal:nth-child(3) { transition-delay: 0.16s; }
+    .stat-grid > .reveal:nth-child(4) { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; translate: none; transition: none; }
+      .portrait-lg:hover, .figure-frame:hover img, .gallery-grid .btn:hover img { transform: none; }
+      .hero-wash span, .hero-ring { animation: none; }
+      .hero-stage::after, .hero-wash, .hero-portrait, .hero-links a, #navbar .nav-link::after, .job::before { transition: none; }
+      .btn-dark:hover, .btn-outline-dark:hover { translate: none; }
+    }
     .modal { z-index: 2000 !important; }
     .modal-backdrop { z-index: 1990 !important; }
   </style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#nav" data-bs-root-margin="0px 0px -60%" tabindex="0">
 
-  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom border-info-subtle sticky-top shadow-sm" id="navbar">
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom hairline" id="navbar">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#home">
-        <span class="badge text-bg-info fs-6">PJL</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+      <a class="navbar-brand fw-semibold mb-0" href="#home">PJL</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 py-3 py-lg-0">
+        <ul class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-1 py-2 py-lg-0 me-lg-2">
           <li class="nav-item"><a class="nav-link" href="#story">Story</a></li>
           <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
           <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
           <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-info btn-sm fw-semibold px-3" href="#contact">Let's connect</a></li>
         </ul>
+        <a class="btn btn-dark btn-sm fw-semibold px-3" href="#contact">Let's connect</a>
       </div>
     </div>
   </nav>
 
   <main>
 
-    <!-- Hero -->
-    <header id="home" class="py-5 border-bottom border-info-subtle">
-      <div class="container py-lg-5">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
-            <p class="text-info text-uppercase fw-semibold small mb-3">
-              <i class="bi bi-circle-fill small me-2" aria-hidden="true"></i>Hi, I'm PJ
-            </p>
-            <h1 class="display-3 fw-bold lh-1 mb-4">Paolo Jhay<br>Petinez Landicho</h1>
-            <p class="fs-4 mb-4">
-              IT professional who turns designs into <span class="text-info fw-semibold">responsive, user-friendly websites</span>,
-              backed by years of real-world IT support.
-            </p>
-            <p class="text-body-secondary mb-4">
-              I write mostly frontend code for web development, a developer in the making.
-              I'm also a casual hooper, a mediocre barista, a sneakerhead enthusiast, and an occasional one-man choir vocalist.
-              Most of the time I do these things in Quezon City.
-            </p>
-            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-4">
-              <a class="btn btn-info btn-lg fw-semibold px-4" href="#story">Read my story</a>
-              <a class="btn btn-outline-light btn-lg px-4" href="#contact">Let's connect</a>
-            </div>
-            <div class="d-flex gap-3 justify-content-center justify-content-lg-start fs-4">
-              <a class="link-info" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-              <a class="link-info" href="https://github.com/pjplandich0" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a class="link-info" href="https://www.instagram.com/pjlcho/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-              <a class="link-info" href="https://www.facebook.com/pjpetinez304/" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            </div>
-          </div>
-          <div class="col-9 col-sm-7 col-md-5 col-lg-5 order-1 order-lg-2 mx-auto">
-            <div class="position-relative">
-              <div class="ratio ratio-1x1">
-                <img src="portrait.jpg" alt="Paolo Jhay Petinez Landicho" class="rounded-circle object-fit-cover border border-5 border-info shadow-lg">
-              </div>
-              <span class="position-absolute bottom-0 start-50 translate-middle-x badge rounded-pill text-bg-dark border border-info-subtle fs-6 fw-normal px-3 py-2 shadow">
-                <i class="bi bi-geo-alt text-info me-1" aria-hidden="true"></i>Quezon City, PH
-              </span>
-            </div>
+    <header id="home" class="hero-stage">
+      <div class="hero-wash" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="container hero-stage-inner">
+        <div class="hero-copy">
+          <p class="eyebrow mb-3">Hi, I'm PJ · Quezon City, PH</p>
+          <h1 class="hero-title mb-4">Paolo Jhay<br>Petinez Landicho</h1>
+          <p class="fs-5 mb-3">IT professional who turns designs into responsive, user-friendly websites, backed by years of real-world IT support.</p>
+          <p class="text-body-secondary mb-4">
+            I write mostly frontend code for web development, a developer in the making.
+            I'm also a casual hooper, a mediocre barista, a sneakerhead enthusiast, and an occasional one-man choir vocalist.
+            Most of the time I do these things in Quezon City.
+          </p>
+          <p class="hero-links mb-0">
+            <a class="link-dark" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/">LinkedIn</a>
+            <span class="text-body-secondary mx-2">·</span>
+            <a class="link-dark" href="https://github.com/pjplandich0">GitHub</a>
+            <span class="text-body-secondary mx-2">·</span>
+            <a class="link-dark" href="https://www.instagram.com/pjlcho/">Instagram</a>
+            <span class="text-body-secondary mx-2">·</span>
+            <a class="link-dark" href="https://www.facebook.com/pjpetinez304/">Facebook</a>
+          </p>
+          <div class="hero-facts">
+            <p><span class="fw-semibold d-block">3+ yrs</span><span class="text-body-secondary small">IT support</span></p>
+            <p><span class="fw-semibold d-block">6</span><span class="text-body-secondary small">Certifications</span></p>
+            <p><span class="fw-semibold d-block">6</span><span class="text-body-secondary small">Core subjects</span></p>
+            <p><span class="fw-semibold d-block">BSIT</span><span class="text-body-secondary small">New Era University</span></p>
           </div>
         </div>
-
-        <div class="row row-cols-2 row-cols-md-4 g-4 text-center text-lg-start mt-5 pt-4 border-top border-info-subtle">
-          <div class="col">
-            <p class="display-6 fw-bold text-info mb-0">3+ yrs</p>
-            <p class="text-body-secondary small mb-0">IT and technical support</p>
-          </div>
-          <div class="col">
-            <p class="display-6 fw-bold text-info mb-0">6</p>
-            <p class="text-body-secondary small mb-0">Certifications earned</p>
-          </div>
-          <div class="col">
-            <p class="display-6 fw-bold text-info mb-0">6</p>
-            <p class="text-body-secondary small mb-0">Core IT subjects mastered</p>
-          </div>
-          <div class="col">
-            <p class="display-6 fw-bold text-info mb-0">BSIT</p>
-            <p class="text-body-secondary small mb-0">New Era University</p>
-          </div>
+        <div class="hero-portrait">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <img src="portrait.jpg" alt="Paolo Jhay Petinez Landicho">
         </div>
       </div>
     </header>
 
-    <!-- What I bring -->
-    <section class="bg-body-tertiary py-5 border-bottom border-info-subtle">
-      <div class="container py-lg-3">
-        <div class="row g-4 g-lg-5">
-          <div class="col-md-4">
-            <div class="d-flex gap-3">
-              <i class="bi bi-window-stack fs-1 text-info" aria-hidden="true"></i>
-              <div>
-                <h2 class="h5 fw-bold">Frontend and UI/UX</h2>
-                <p class="text-body-secondary mb-0">Turning UI/UX designs into clean, responsive websites with HTML, CSS, and Bootstrap.</p>
-              </div>
-            </div>
+    <section class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-4">What I bring</p>
+        <div class="bring-grid">
+          <div>
+            <p class="display-6 fw-semibold mb-2">01</p>
+            <p class="mb-0">Turning UI/UX designs into clean, responsive websites with HTML, CSS, and Bootstrap.</p>
           </div>
-          <div class="col-md-4">
-            <div class="d-flex gap-3">
-              <i class="bi bi-headset fs-1 text-info" aria-hidden="true"></i>
-              <div>
-                <h2 class="h5 fw-bold">IT support and operations</h2>
-                <p class="text-body-secondary mb-0">Troubleshooting hardware, software, networks, and servers for enterprise retail and telecom clients.</p>
-              </div>
-            </div>
+          <div>
+            <p class="display-6 fw-semibold mb-2">02</p>
+            <p class="mb-0">Troubleshooting hardware, software, networks, and servers for enterprise retail and telecom clients.</p>
           </div>
-          <div class="col-md-4">
-            <div class="d-flex gap-3">
-              <i class="bi bi-shield-lock fs-1 text-info" aria-hidden="true"></i>
-              <div>
-                <h2 class="h5 fw-bold">Security and cloud</h2>
-                <p class="text-body-secondary mb-0">Building expertise in cybersecurity, cloud computing, and databases through study and certifications.</p>
-              </div>
+          <div>
+            <p class="display-6 fw-semibold mb-2">03</p>
+            <p class="mb-0">Building expertise in cybersecurity, cloud computing, and databases through study and certifications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="py-5 border-top hairline">
+      <div class="container">
+        <div class="story-split">
+          <div class="story-sticky">
+            <p class="eyebrow mb-3">My story</p>
+            <h2 class="display-6 fw-semibold mb-4">An interrupted journey is not a finished journey.</h2>
+            <blockquote class="fs-5 text-body-secondary mb-0">
+              <p class="mb-0">“Every challenge became an opportunity to grow, every professional experience became a lesson, and returning to education became proof that perseverance can bring you back to where you started—with greater experience and determination.”</p>
+            </blockquote>
+          </div>
+          <div class="story-copy">
+            <p>My academic journey at <span class="fw-semibold">New Era University</span> began in 2019 as a Bachelor of Science in Information Technology student. When the COVID-19 pandemic emerged in March 2020, financial challenges forced me to put my education on hold.</p>
+            <p class="text-body-secondary">Rather than let the circumstances stop my growth, I entered the workforce. I began my career at Concentrix as a Technical Support Advisor before moving to Probe CX as an IT Helpdesk Analyst, where I gained hands-on experience in technical troubleshooting, IT operations, and enterprise support.</p>
+            <p class="text-body-secondary">After building my skills in the IT industry, I returned to New Era University in 2024 to continue my degree. Today I combine my academic knowledge with the practical skills from my professional career, driven by the determination to complete what I started.</p>
+            <div class="timeline mt-4">
+              <div class="year-item"><p class="h5 fw-semibold mb-1">2019</p><p class="text-body-secondary small mb-0">Started BSIT at New Era University</p></div>
+              <div class="year-item"><p class="h5 fw-semibold mb-1">2020</p><p class="text-body-secondary small mb-0">Paused studies during the pandemic</p></div>
+              <div class="year-item"><p class="h5 fw-semibold mb-1">2021</p><p class="text-body-secondary small mb-0">Joined Concentrix</p></div>
+              <div class="year-item"><p class="h5 fw-semibold mb-1">2022</p><p class="text-body-secondary small mb-0">Joined Probe CX</p></div>
+              <div class="year-item"><p class="h5 fw-semibold mb-1">2024</p><p class="text-body-secondary small mb-0">Returned to finish my degree</p></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Story -->
-    <section id="story" class="py-5">
-      <div class="container py-lg-5">
-        <div class="row g-5">
-          <div class="col-lg-5">
-            <p class="text-info text-uppercase fw-semibold small mb-2">My story</p>
-            <h2 class="display-6 fw-bold mb-4">An interrupted journey is not a finished journey.</h2>
-            <figure class="border-start border-4 border-info ps-4 mb-0">
-              <blockquote class="blockquote fst-italic text-body-secondary mb-0">
-                <p class="fs-6">
-                  “Every challenge became an opportunity to grow, every professional experience became a lesson, and returning
-                  to education became proof that perseverance can bring you back to where you started—with greater experience
-                  and determination.”
-                </p>
-              </blockquote>
-            </figure>
-          </div>
-          <div class="col-lg-7">
-            <p class="fs-5">
-              My academic journey at <span class="text-info">New Era University</span> began in 2019 as a Bachelor of Science in
-              Information Technology student. When the COVID-19 pandemic emerged in March 2020, financial challenges forced me to
-              put my education on hold.
-            </p>
-            <p class="text-body-secondary">
-              Rather than let the circumstances stop my growth, I entered the workforce. I began my career at Concentrix as a
-              Technical Support Advisor before moving to Probe CX as an IT Helpdesk Analyst, where I gained hands-on experience in
-              technical troubleshooting, IT operations, and enterprise support.
-            </p>
-            <p class="text-body-secondary mb-5">
-              After building my skills in the IT industry, I returned to New Era University in 2024 to continue my degree. Today I
-              combine my academic knowledge with the practical skills from my professional career, driven by the determination to
-              complete what I started.
-            </p>
+    <section id="experience" class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-2">Experience</p>
+        <h2 class="display-6 fw-semibold mb-5">Where I've worked</h2>
+        <div class="timeline">
 
-            <div class="row row-cols-2 row-cols-md-5 g-3">
-              <div class="col">
-                <div class="border-top border-3 border-info pt-3">
-                  <p class="fw-bold text-info mb-1">2019</p>
-                  <p class="small text-body-secondary mb-0">Started BSIT at New Era University</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="border-top border-3 border-secondary pt-3">
-                  <p class="fw-bold mb-1">2020</p>
-                  <p class="small text-body-secondary mb-0">Paused studies during the pandemic</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="border-top border-3 border-info pt-3">
-                  <p class="fw-bold text-info mb-1">2021</p>
-                  <p class="small text-body-secondary mb-0">Joined Concentrix</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="border-top border-3 border-info pt-3">
-                  <p class="fw-bold text-info mb-1">2022</p>
-                  <p class="small text-body-secondary mb-0">Joined Probe CX</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="border-top border-3 border-info pt-3">
-                  <p class="fw-bold text-info mb-1">2024</p>
-                  <p class="small text-body-secondary mb-0">Returned to finish my degree</p>
-                </div>
-              </div>
+        <article class="job">
+          <div>
+          <p class="text-body-secondary mb-2"><span class="badge text-bg-dark me-2">Now</span>Present · Working student</p>
+            <h3 class="h2 fw-semibold mb-1">Barista</h3>
+            <p class="fs-5 text-body-secondary mb-3">Starbucks</p>
+            <p class="text-body-secondary">Currently working as a barista at Starbucks while completing my Bachelor of Science in Information Technology at New Era University.</p>
+          <div class="figure-frame">
+            <div class="ratio">
+              <img src="experience/starbucks.jpg" alt="Starbucks storefront sign" class="object-fit-cover" loading="lazy">
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="bg-body-tertiary py-5 border-top border-bottom border-info-subtle">
-      <div class="container py-lg-5">
-        <p class="text-info text-uppercase fw-semibold small mb-2">Experience</p>
-        <h2 class="display-6 fw-bold mb-5">Where I've worked</h2>
-
-        <article class="row g-4 g-lg-5 pb-5 mb-5 border-bottom border-info-subtle">
-          <div class="col-lg-4">
-            <img src="experience/starbucks.jpg" alt="Starbucks storefront sign" class="img-fluid rounded-4 shadow mb-3" loading="lazy">
-            <p class="fw-semibold mb-1"><span class="badge text-bg-info me-2">Now</span>Present</p>
-            <p class="text-body-secondary small mb-0">Working student</p>
+          <h4 class="h6 eyebrow mt-4 mb-3">Team gallery</h4>
+          <div class="gallery-grid">
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="0" aria-label="View Starbucks apron photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-1.jpg" alt="PJ in a green apron beside the Starbucks sign" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="1" aria-label="View Starbucks wall photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-2.jpg" alt="PJ standing in front of a wooden Starbucks wall" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="2" aria-label="View Starbucks team group photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-3.png" alt="Starbucks team group photo" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="3" aria-label="View Starbucks partners at the bar"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-4.jpg" alt="Starbucks partners gathered at the bar" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="4" aria-label="View Starbucks training room selfie"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-5.jpg" alt="Starbucks team selfie in the training room" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="5" aria-label="View Starbucks coffee tasting photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-6.jpg" alt="A cup of coffee during a Starbucks tasting" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="6" aria-label="View Starbucks partners after a session"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-7.jpg" alt="Starbucks partners posing after a session" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="7" aria-label="View Starbucks coffee bag tasting photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-8.jpg" alt="Partners reviewing a coffee bag during a tasting" class="object-fit-cover" loading="lazy"></div></button>
           </div>
-          <div class="col-lg-8">
-            <h3 class="h2 fw-bold mb-1">Barista</h3>
-            <p class="fs-5 text-info mb-4">Starbucks</p>
-            <p class="text-body-secondary mb-0">
-              Currently working as a barista at Starbucks while completing my Bachelor of Science in Information Technology at
-              New Era University.
-            </p>
-          </div>
-          <div class="col-12">
-            <h4 class="h6 text-info text-uppercase small fw-semibold mt-2 mb-3">Team gallery</h4>
-            <div class="row row-cols-2 row-cols-md-4 g-2 g-md-3">
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="0" aria-label="View Starbucks apron photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-1.jpg" alt="PJ in a green apron beside the Starbucks sign" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="1" aria-label="View Starbucks wall photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-2.jpg" alt="PJ standing in front of a wooden Starbucks wall" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="2" aria-label="View Starbucks team group photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-3.png" alt="Starbucks team group photo" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="3" aria-label="View Starbucks partners at the bar">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-4.jpg" alt="Starbucks partners gathered at the bar" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="4" aria-label="View Starbucks training room selfie">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-5.jpg" alt="Starbucks team selfie in the training room" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="5" aria-label="View Starbucks coffee tasting photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-6.jpg" alt="A cup of coffee during a Starbucks tasting" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="6" aria-label="View Starbucks partners after a session">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-7.jpg" alt="Starbucks partners posing after a session" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="7" aria-label="View Starbucks coffee bag tasting photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/starbucks-gallery-8.jpg" alt="Partners reviewing a coffee bag during a tasting" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-            </div>
           </div>
         </article>
 
-        <article class="row g-4 g-lg-5 pb-5 mb-5 border-bottom border-info-subtle">
-          <div class="col-lg-4">
-            <img src="experience/probe-cx.jpg" alt="Probe CX office signage" class="img-fluid rounded-4 shadow mb-3" loading="lazy">
-            <p class="fw-semibold mb-1">May 2022 – Aug 2024</p>
-            <p class="text-body-secondary small mb-1">2 yrs 4 mos · Full-time</p>
-            <p class="text-body-secondary small mb-0"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Philippines · On-site</p>
+        <article class="job">
+          <div>
+          <p class="text-body-secondary mb-2">May 2022 – Aug 2024 · 2 yrs 4 mos · Full-time · Philippines · On-site</p>
+            <h3 class="h2 fw-semibold mb-1">IT Helpdesk Analyst</h3>
+            <p class="fs-5 text-body-secondary mb-3">Probe CX</p>
+            <p class="text-body-secondary">Provided technical support for a major Australian retail grocery account. I troubleshot hardware and software issues, maintained POS and self-checkout systems, monitored store networks and servers, configured devices, and assisted Head Office users with technical concerns. I coordinated with technical support teams and onsite technicians to resolve system outages and minimize operational downtime, and took part in beta testing new tools and applications to ensure system reliability before deployment.</p>
+          <div class="figure-frame">
+            <div class="ratio">
+              <img src="experience/probe-cx.jpg" alt="Probe CX office signage" class="object-fit-cover" loading="lazy">
+            </div>
           </div>
-          <div class="col-lg-8">
-            <h3 class="h2 fw-bold mb-1">IT Helpdesk Analyst</h3>
-            <p class="fs-5 text-info mb-4">Probe CX</p>
-            <p class="text-body-secondary">
-              Provided technical support for a major Australian retail grocery account. I troubleshot hardware and software issues,
-              maintained POS and self-checkout systems, monitored store networks and servers, configured devices, and assisted
-              Head Office users with technical concerns. I coordinated with technical support teams and onsite technicians to
-              resolve system outages and minimize operational downtime, and took part in beta testing new tools and applications
-              to ensure system reliability before deployment.
-            </p>
-            <h4 class="h6 text-info text-uppercase small fw-semibold mt-4 mb-3">Key accountabilities</h4>
-            <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-3 text-body-secondary small mb-4">
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Operate tests on faulty POS, ACO, virtual machine, desktop, and laptop software and hardware, and analyse technical problems to provide the relevant fix</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Support Head Office users on all applications, including logins, password resets, and authenticator setup</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Coordinate with support groups when a store goes offline so repairs are provided in a timely manner and the store is trading again</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Monitor and run tests on store networks, servers, and access points to keep store computer systems working properly</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Test PDT, MDT, and RPO devices, including Simpler Tools software and hardware, and configure devices</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Configure Wedderburn scales by sending broadcasts and formats from the store server</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Test fuel pumps to identify faulty components, then coordinate with support groups to arrange repairs and technician visits</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Configure POS systems to keep them updated with new ads, prices, and operator logins</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Handle onsite technician inquiries and coordinate with support groups to provide the right fix</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Run rebuilds on Windows scales, POS, and assisted checkouts on Windows 7 and Windows 10</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Configure UPS units for onsite technician battery replacements</span></li>
-              <li class="col d-flex gap-2"><i class="bi bi-check2-circle text-info" aria-hidden="true"></i><span>Beta test new tools and applications for the production floor with different support groups, making sure they run smoothly on every end before rollout to all agents</span></li>
-            </ul>
+          <h4 class="h6 eyebrow mt-4 mb-3">Key accountabilities</h4>
+            <ul class="text-body-secondary ps-3">
+            <li class="mb-2">Operate tests on faulty POS, ACO, virtual machine, desktop, and laptop software and hardware, and analyse technical problems to provide the relevant fix</li>
+            <li class="mb-2">Support Head Office users on all applications, including logins, password resets, and authenticator setup</li>
+            <li class="mb-2">Coordinate with support groups when a store goes offline so repairs are provided in a timely manner and the store is trading again</li>
+            <li class="mb-2">Monitor and run tests on store networks, servers, and access points to keep store computer systems working properly</li>
+            <li class="mb-2">Test PDT, MDT, and RPO devices, including Simpler Tools software and hardware, and configure devices</li>
+            <li class="mb-2">Configure Wedderburn scales by sending broadcasts and formats from the store server</li>
+            <li class="mb-2">Test fuel pumps to identify faulty components, then coordinate with support groups to arrange repairs and technician visits</li>
+            <li class="mb-2">Configure POS systems to keep them updated with new ads, prices, and operator logins</li>
+            <li class="mb-2">Handle onsite technician inquiries and coordinate with support groups to provide the right fix</li>
+            <li class="mb-2">Run rebuilds on Windows scales, POS, and assisted checkouts on Windows 7 and Windows 10</li>
+            <li class="mb-2">Configure UPS units for onsite technician battery replacements</li>
+            <li>Beta test new tools and applications for the production floor with different support groups, making sure they run smoothly on every end before rollout to all agents</li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="chip">Active Directory</span><span class="chip">Network</span><span class="chip">Servers</span><span class="chip">IT Service Management</span><span class="chip">IT Help Desk</span><span class="chip">Software Troubleshooting</span><span class="chip">Domain Name System (DNS)</span><span class="chip">Running Tests</span><span class="chip">Application Testing</span><span class="chip">Quality Control</span><span class="chip">Identity and Access Management (IAM)</span><span class="chip">IDM</span><span class="chip">Hyper-V</span>
+          </div>
+          <h4 class="h6 eyebrow mb-3">Team gallery</h4>
+          <div class="gallery-grid">
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="0" aria-label="View Probe CX hallway team photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-1.jpg" alt="Probe CX team in the office hallway" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="1" aria-label="View Probe CX team photo in the hallway"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-2.jpg" alt="Probe CX team posing in the office hallway" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="2" aria-label="View Probe CX floor selfie"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-3.png" alt="Probe CX teammates on the operations floor" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="3" aria-label="View Probe CX red shirt team photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-4.jpg" alt="Probe CX team in matching red shirts" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="4" aria-label="View Probe CX team photo by the office door"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-5.jpg" alt="Probe CX team posing near the office door" class="object-fit-cover" loading="lazy"></div></button>
+            <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="5" aria-label="View Probe CX operations floor photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-6.jpg" alt="Probe CX team on the operations floor" class="object-fit-cover" loading="lazy"></div></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="job pb-0">
+          <div>
+          <p class="text-body-secondary mb-2">Mar 2021 – Mar 2022 · 1 yr 1 mo · Full-time · Philippines · On-site</p>
+            <h3 class="h2 fw-semibold mb-1">Technical Advisor I</h3>
+            <p class="fs-5 text-body-secondary mb-3">Concentrix</p>
+          <div class="figure-frame">
+            <div class="ratio">
+              <img src="experience/concentrix.jpg" alt="Concentrix building sign" class="object-fit-cover" loading="lazy">
+            </div>
+          </div>
+            <p class="text-body-secondary mt-3">Provided technical support for satellite television services and receivers. I diagnosed and troubleshot receiver issues, helped customers with signal reception problems, identified service interruptions, and walked them through step-by-step troubleshooting to restore their TV service. I guided customers through receiver setup, equipment checks, connection verification, and basic system resets.</p>
+            <p class="text-body-secondary">I also investigated recurring issues, determined whether a problem was equipment-related or service-related, and either resolved it or escalated it to the right technical support team.</p>
             <div class="d-flex flex-wrap gap-2">
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Active Directory</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Network</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Servers</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IT Service Management</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IT Help Desk</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Software Troubleshooting</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Domain Name System (DNS)</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Running Tests</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Application Testing</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Quality Control</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Identity and Access Management (IAM)</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IDM</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Hyper-V</span>
-            </div>
-          </div>
-          <div class="col-12">
-            <h4 class="h6 text-info text-uppercase small fw-semibold mt-2 mb-3">Team gallery</h4>
-            <div class="row row-cols-2 row-cols-md-3 g-2 g-md-3">
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="0" aria-label="View Probe CX hallway team photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-1.jpg" alt="Probe CX team in the office hallway" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="1" aria-label="View Probe CX team photo in the hallway">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-2.jpg" alt="Probe CX team posing in the office hallway" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="2" aria-label="View Probe CX floor selfie">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-3.png" alt="Probe CX teammates on the operations floor" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="3" aria-label="View Probe CX red shirt team photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-4.jpg" alt="Probe CX team in matching red shirts" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="4" aria-label="View Probe CX team photo by the office door">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-5.jpg" alt="Probe CX team posing near the office door" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
-              <div class="col">
-                <button class="btn p-0 border-0 w-100" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="5" aria-label="View Probe CX operations floor photo">
-                  <div class="ratio ratio-4x3 rounded-4 overflow-hidden shadow-sm">
-                    <img src="experience/probe-cx-gallery-6.jpg" alt="Probe CX team on the operations floor" class="object-fit-cover" loading="lazy">
-                  </div>
-                </button>
-              </div>
+              <span class="chip">Customer Service</span><span class="chip">Satellite TV</span><span class="chip">Receivers</span><span class="chip">Troubleshooting</span>
             </div>
           </div>
         </article>
-
-        <article class="row g-4 g-lg-5">
-          <div class="col-lg-4">
-            <img src="experience/concentrix.jpg" alt="Concentrix building sign" class="img-fluid rounded-4 shadow mb-3" loading="lazy">
-            <p class="fw-semibold mb-1">Mar 2021 – Mar 2022</p>
-            <p class="text-body-secondary small mb-1">1 yr 1 mo · Full-time</p>
-            <p class="text-body-secondary small mb-0"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Philippines · On-site</p>
-          </div>
-          <div class="col-lg-8">
-            <h3 class="h2 fw-bold mb-1">Technical Advisor I</h3>
-            <p class="fs-5 text-info mb-4">Concentrix</p>
-            <p class="text-body-secondary">
-              Provided technical support for satellite television services and receivers. I diagnosed and troubleshot receiver
-              issues, helped customers with signal reception problems, identified service interruptions, and walked them through
-              step-by-step troubleshooting to restore their TV service. I guided customers through receiver setup, equipment
-              checks, connection verification, and basic system resets.
-            </p>
-            <p class="text-body-secondary mb-4">
-              I also investigated recurring issues, determined whether a problem was equipment-related or service-related, and
-              either resolved it or escalated it to the right technical support team.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Customer Service</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Satellite TV</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Receivers</span>
-              <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Troubleshooting</span>
-            </div>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="py-5">
-      <div class="container py-lg-5">
-        <div class="row g-5 align-items-end mb-5">
-          <div class="col-lg-7">
-            <p class="text-info text-uppercase fw-semibold small mb-2">Education</p>
-            <h2 class="display-6 fw-bold mb-0">What I've mastered</h2>
-          </div>
-          <div class="col-lg-5">
-            <div class="d-flex gap-3 align-items-center p-3 rounded-4 bg-body-tertiary border border-info-subtle">
-              <i class="bi bi-mortarboard fs-1 text-info" aria-hidden="true"></i>
+    <section id="education" class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-2">Education</p>
+        <h2 class="display-6 fw-semibold mb-2">What I've mastered</h2>
+        <p class="text-body-secondary mb-4">Bachelor of Science in Information Technology · New Era University · 2019, returned 2024</p>
+        <div class="subject-grid">
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Database Management Systems</h3><p class="text-body-secondary mb-0">Design, manage, and query relational databases using SQL. Knowledge of database structures, relationships, normalization, CRUD operations, and database management using IBM DB2 and SQLite.</p></div>
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Data Structures and Algorithms</h3><p class="text-body-secondary mb-0">Fundamental data structures, including arrays, linked lists, stacks, queues, and trees. Implement sorting and searching algorithms, analyze computational complexity, and develop logical solutions to programming problems.</p></div>
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Object-Oriented Programming</h3><p class="text-body-secondary mb-0">Develop structured applications using Java and Python, applying classes, objects, inheritance, encapsulation, and polymorphism.</p></div>
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Computer Networks</h3><p class="text-body-secondary mb-0">Networking fundamentals, IP addressing, network configurations, connectivity troubleshooting, network devices, and basic network administration.</p></div>
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Information Security</h3><p class="text-body-secondary mb-0">Cybersecurity fundamentals, the CIA Triad, vulnerability assessment concepts, common web application vulnerabilities, security principles, and basic penetration testing with tools such as Burp Suite.</p></div>
+          <div class="border-top hairline pt-3"><h3 class="h5 fw-semibold">Systems Analysis and Design</h3><p class="text-body-secondary mb-0">Analyze business requirements, identify system requirements, create Data Flow Diagrams (DFDs), design database structures, and develop application workflows and system documentation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-2">Skills</p>
+        <h2 class="display-6 fw-semibold mb-3">My toolkit</h2>
+        <p class="text-body-secondary mb-4" style="max-width: 36rem;">A mix of hands-on IT operations from the job and design and development skills from study and certifications.</p>
+        <div class="skill-row"><h3 class="h6 fw-semibold mb-3">Frontend</h3><div class="d-flex flex-wrap gap-2"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">Responsive layouts</span><span class="chip">Flexbox</span><span class="chip">Hover states and animation</span><span class="chip">JavaScript · learning</span></div></div>
+        <div class="skill-row"><h3 class="h6 fw-semibold mb-3">UX and UI design</h3><div class="d-flex flex-wrap gap-2"><span class="chip">UX design</span><span class="chip">UI design</span><span class="chip">Visual design</span><span class="chip">Design thinking</span><span class="chip">Lean product development</span><span class="chip">Graphic design basics</span></div></div>
+        <div class="skill-row"><h3 class="h6 fw-semibold mb-3">IT infrastructure</h3><div class="d-flex flex-wrap gap-2"><span class="chip">Active Directory</span><span class="chip">Network</span><span class="chip">Servers</span><span class="chip">Domain Name System (DNS)</span><span class="chip">Hyper-V</span><span class="chip">Identity and Access Management (IAM)</span><span class="chip">IDM</span></div></div>
+        <div class="skill-row"><h3 class="h6 fw-semibold mb-3">Support and testing</h3><div class="d-flex flex-wrap gap-2"><span class="chip">IT Help Desk</span><span class="chip">IT Service Management</span><span class="chip">Software Troubleshooting</span><span class="chip">Running Tests</span><span class="chip">Application Testing</span><span class="chip">Quality Control</span><span class="chip">Customer Service</span></div></div>
+        <div class="skill-row"><h3 class="h6 fw-semibold mb-3">Programming and data</h3><div class="d-flex flex-wrap gap-2"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">IBM DB2</span><span class="chip">SQLite</span><span class="chip">Burp Suite</span></div></div>
+      </div>
+    </section>
+
+    <section id="certifications" class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-2">Certifications</p>
+        <h2 class="display-6 fw-semibold mb-4">Always learning</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 g-xl-5 cert-row">
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/ibm-nosql-dbaas-101.jpg" data-cert-title="NoSQL and DBaaS 101" aria-label="View NoSQL and DBaaS 101 certificate"><img src="certificates/ibm-nosql-dbaas-101.jpg" alt="NoSQL and DBaaS 101 certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
               <div>
-                <p class="fw-bold mb-0">Bachelor of Science in Information Technology</p>
-                <p class="text-body-secondary small mb-0">New Era University · 2019, returned 2024</p>
+                <p class="text-secondary small mb-1">IBM · Cognitive Class</p>
+                <h3 class="h6 fw-semibold">NoSQL and DBaaS 101</h3>
+                <p class="text-body-secondary small">May 3, 2026 · Course DB0151EN</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/ibm-nosql-dbaas-101.jpg" data-cert-title="NoSQL and DBaaS 101">View</button>
+                <a class="btn btn-outline-dark btn-sm" href="https://courses.cognitiveclass.ai/certificates/a740b66b4b8d403ea2552c929fe76833">Verify</a>
               </div>
             </div>
+          </article>
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/neu-cloud-technology-data-security-seminar.jpg" data-cert-title="Basics of Cloud Technology and Data Security on the Cloud" aria-label="View Basics of Cloud Technology and Data Security on the Cloud certificate"><img src="certificates/neu-cloud-technology-data-security-seminar.jpg" alt="Basics of Cloud Technology and Data Security on the Cloud certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
+              <div>
+                <p class="text-secondary small mb-1">New Era University</p>
+                <h3 class="h6 fw-semibold">Basics of Cloud Technology and Data Security on the Cloud</h3>
+                <p class="text-body-secondary small">March 27, 2026 · Seminar · Certificate of Participation</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/neu-cloud-technology-data-security-seminar.jpg" data-cert-title="Basics of Cloud Technology and Data Security on the Cloud">View</button>
+              </div>
+            </div>
+          </article>
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/coursera-visual-elements-ui-design.jpg" data-cert-title="Visual Elements of User Interface Design" aria-label="View Visual Elements of User Interface Design certificate"><img src="certificates/coursera-visual-elements-ui-design.jpg" alt="Visual Elements of User Interface Design certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
+              <div>
+                <p class="text-secondary small mb-1">Coursera · CalArts</p>
+                <h3 class="h6 fw-semibold">Visual Elements of User Interface Design</h3>
+                <p class="text-body-secondary small">California Institute of the Arts · December 11, 2025</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/coursera-visual-elements-ui-design.jpg" data-cert-title="Visual Elements of User Interface Design">View</button>
+                <a class="btn btn-outline-dark btn-sm" href="https://coursera.org/verify/62R005RQOJVS">Verify</a>
+              </div>
+            </div>
+          </article>
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-designer-career-path.jpg" data-cert-title="UX Designer Career Path" aria-label="View UX Designer Career Path certificate"><img src="certificates/codecademy-ux-designer-career-path.jpg" alt="UX Designer Career Path certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
+              <div>
+                <p class="text-secondary small mb-1">Codecademy</p>
+                <h3 class="h6 fw-semibold">UX Designer Career Path</h3>
+                <p class="text-body-secondary small">December 1, 2025 · Credential ID DAE2623C-0</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-designer-career-path.jpg" data-cert-title="UX Designer Career Path">View</button>
+              </div>
+            </div>
+          </article>
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-design-career-preparedness.jpg" data-cert-title="UX Design Career Preparedness" aria-label="View UX Design Career Preparedness certificate"><img src="certificates/codecademy-ux-design-career-preparedness.jpg" alt="UX Design Career Preparedness certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
+              <div>
+                <p class="text-secondary small mb-1">Codecademy</p>
+                <h3 class="h6 fw-semibold">UX Design Career Preparedness</h3>
+                <p class="text-body-secondary small">December 1, 2025 · Credential ID 24F84197-4</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-design-career-preparedness.jpg" data-cert-title="UX Design Career Preparedness">View</button>
+              </div>
+            </div>
+          </article>
+          <article class="col">
+            <div class="d-flex flex-column gap-3 border-top hairline pt-3">
+              <button class="btn p-0 border-0 flex-shrink-0" type="button" style="width: 100%;" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/asklex-project-management-101.jpg" data-cert-title="Project Management 101: A Young Professional’s Guide" aria-label="View Project Management 101: A Young Professional’s Guide certificate"><img src="certificates/asklex-project-management-101.jpg" alt="Project Management 101: A Young Professional’s Guide certificate" class="img-fluid rounded-3 bg-white" loading="lazy"></button>
+              <div>
+                <p class="text-secondary small mb-1">Ask Lex PH Academy</p>
+                <h3 class="h6 fw-semibold">Project Management 101: A Young Professional’s Guide</h3>
+                <p class="text-body-secondary small">September 30, 2025 · Certification No. PM1AY-093025-2509290035</p>
+                <button class="btn btn-dark btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/asklex-project-management-101.jpg" data-cert-title="Project Management 101: A Young Professional’s Guide">View</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="py-5 border-top hairline">
+      <div class="container">
+        <p class="eyebrow mb-2">Goals</p>
+        <h2 class="display-6 fw-semibold mb-4">Where I'm headed</h2>
+        <div class="goal-line">
+          <p class="display-6 fw-semibold mb-0">01</p>
+          <div>
+            <h3 class="h5 fw-semibold">Near term</h3>
+            <p class="text-body-secondary mb-0">Complete a professional portfolio showcasing functional web projects, responsive designs, and practical applications of my HTML, CSS, JavaScript, and programming skills. Continue strengthening my foundations in networking, information security, and cloud technologies.</p>
           </div>
         </div>
-
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 g-lg-5">
-          <div class="col">
-            <i class="bi bi-database fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Database Management Systems</h3>
-            <p class="text-body-secondary small mb-0">Design, manage, and query relational databases using SQL. Knowledge of database structures, relationships, normalization, CRUD operations, and database management using IBM DB2 and SQLite.</p>
+        <div class="goal-line">
+          <p class="display-6 fw-semibold mb-0">02</p>
+          <div>
+            <h3 class="h5 fw-semibold">Career goal</h3>
+            <p class="text-body-secondary mb-0">Grow into a versatile IT professional with the ability to transform UI/UX designs into responsive, user-friendly websites while developing technical expertise in Cybersecurity and Cloud Computing. I aim to expand my knowledge through hands-on projects, continuous learning, and industry-relevant certifications.</p>
           </div>
-          <div class="col">
-            <i class="bi bi-diagram-3 fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Data Structures and Algorithms</h3>
-            <p class="text-body-secondary small mb-0">Fundamental data structures, including arrays, linked lists, stacks, queues, and trees. Implement sorting and searching algorithms, analyze computational complexity, and develop logical solutions to programming problems.</p>
-          </div>
-          <div class="col">
-            <i class="bi bi-boxes fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Object-Oriented Programming</h3>
-            <p class="text-body-secondary small mb-0">Develop structured applications using Java and Python, applying classes, objects, inheritance, encapsulation, and polymorphism.</p>
-          </div>
-          <div class="col">
-            <i class="bi bi-hdd-network fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Computer Networks</h3>
-            <p class="text-body-secondary small mb-0">Networking fundamentals, IP addressing, network configurations, connectivity troubleshooting, network devices, and basic network administration.</p>
-          </div>
-          <div class="col">
-            <i class="bi bi-shield-check fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Information Security</h3>
-            <p class="text-body-secondary small mb-0">Cybersecurity fundamentals, the CIA Triad, vulnerability assessment concepts, common web application vulnerabilities, security principles, and basic penetration testing with tools such as Burp Suite.</p>
-          </div>
-          <div class="col">
-            <i class="bi bi-kanban fs-2 text-info" aria-hidden="true"></i>
-            <h3 class="h5 fw-bold mt-2">Systems Analysis and Design</h3>
-            <p class="text-body-secondary small mb-0">Analyze business requirements, identify system requirements, create Data Flow Diagrams (DFDs), design database structures, and develop application workflows and system documentation.</p>
+        </div>
+        <div class="goal-line">
+          <p class="display-6 fw-semibold mb-0">03</p>
+          <div>
+            <h3 class="h5 fw-semibold">Long term</h3>
+            <p class="text-body-secondary">Establish a successful career in the technology industry, pursuing opportunities in Frontend Development, Cybersecurity, or Cloud Computing. Ultimately, I aspire to become a well-rounded IT professional who can contribute to building secure, scalable, and innovative digital solutions while continuously adapting to emerging technologies.</p>
+            <div class="d-flex flex-wrap gap-2"><span class="chip">Frontend Development</span><span class="chip">Cybersecurity</span><span class="chip">Cloud Computing</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="bg-body-tertiary py-5 border-top border-bottom border-info-subtle">
-      <div class="container py-lg-5">
-        <div class="row g-5">
-          <div class="col-lg-4">
-            <p class="text-info text-uppercase fw-semibold small mb-2">Skills</p>
-            <h2 class="display-6 fw-bold mb-3">My toolkit</h2>
-            <p class="text-body-secondary mb-0">A mix of hands-on IT operations from the job and design and development skills from study and certifications.</p>
+    <section id="contact" class="contact-band py-5">
+      <div class="container py-lg-4 text-center">
+          <p class="eyebrow mb-3">Let's connect</p>
+          <h2 class="display-5 fw-semibold mb-3 mx-auto" style="max-width: 18ch;">Let's build something secure, scalable, and user-friendly.</h2>
+          <p class="mb-4" style="color: #a1a1a6;">Want to work on something together? Reach out on any of these.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a class="btn btn-dark fw-semibold px-4" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/">LinkedIn</a>
+            <a class="btn btn-outline-dark px-4" href="https://github.com/pjplandich0">GitHub</a>
+            <a class="btn btn-outline-dark px-4" href="https://www.instagram.com/pjlcho/">Instagram</a>
+            <a class="btn btn-outline-dark px-4" href="https://www.facebook.com/pjpetinez304/">Facebook</a>
           </div>
-          <div class="col-lg-8">
-            <div class="row g-3 py-3 border-bottom border-info-subtle">
-              <div class="col-md-4"><h3 class="h6 fw-bold mb-0"><i class="bi bi-window-stack text-info me-2" aria-hidden="true"></i>Frontend</h3></div>
-              <div class="col-md-8 d-flex flex-wrap align-items-start align-content-start gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">HTML</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">CSS</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Bootstrap</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Responsive layouts</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Flexbox</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Hover states and animation</span>
-                <span class="badge rounded-pill border border-secondary text-body-secondary">JavaScript · learning</span>
-              </div>
-            </div>
-            <div class="row g-3 py-3 border-bottom border-info-subtle">
-              <div class="col-md-4"><h3 class="h6 fw-bold mb-0"><i class="bi bi-palette text-info me-2" aria-hidden="true"></i>UX and UI design</h3></div>
-              <div class="col-md-8 d-flex flex-wrap align-items-start align-content-start gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">UX design</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">UI design</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Visual design</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Design thinking</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Lean product development</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Graphic design basics</span>
-              </div>
-            </div>
-            <div class="row g-3 py-3 border-bottom border-info-subtle">
-              <div class="col-md-4"><h3 class="h6 fw-bold mb-0"><i class="bi bi-hdd-rack text-info me-2" aria-hidden="true"></i>IT infrastructure</h3></div>
-              <div class="col-md-8 d-flex flex-wrap align-items-start align-content-start gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Active Directory</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Network</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Servers</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Domain Name System (DNS)</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Hyper-V</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Identity and Access Management (IAM)</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IDM</span>
-              </div>
-            </div>
-            <div class="row g-3 py-3 border-bottom border-info-subtle">
-              <div class="col-md-4"><h3 class="h6 fw-bold mb-0"><i class="bi bi-headset text-info me-2" aria-hidden="true"></i>Support and testing</h3></div>
-              <div class="col-md-8 d-flex flex-wrap align-items-start align-content-start gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IT Help Desk</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IT Service Management</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Software Troubleshooting</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Running Tests</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Application Testing</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Quality Control</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Customer Service</span>
-              </div>
-            </div>
-            <div class="row g-3 py-3">
-              <div class="col-md-4"><h3 class="h6 fw-bold mb-0"><i class="bi bi-code-slash text-info me-2" aria-hidden="true"></i>Programming and data</h3></div>
-              <div class="col-md-8 d-flex flex-wrap align-items-start align-content-start gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Java</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Python</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">SQL</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">IBM DB2</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">SQLite</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Burp Suite</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section id="certifications" class="py-5">
-      <div class="container py-lg-5">
-        <p class="text-info text-uppercase fw-semibold small mb-2">Certifications</p>
-        <h2 class="display-6 fw-bold mb-5">Always learning</h2>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/ibm-nosql-dbaas-101.jpg" data-cert-title="NoSQL and DBaaS 101" aria-label="View NoSQL and DBaaS 101 certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/ibm-nosql-dbaas-101.jpg" alt="NoSQL and DBaaS 101 certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">IBM · Cognitive Class</p>
-                <h3 class="h5 card-title">NoSQL and DBaaS 101</h3>
-                <p class="card-text text-body-secondary small">May 3, 2026 · Course DB0151EN</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/ibm-nosql-dbaas-101.jpg" data-cert-title="NoSQL and DBaaS 101">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                  <a class="btn btn-outline-info btn-sm" href="https://courses.cognitiveclass.ai/certificates/a740b66b4b8d403ea2552c929fe76833">
-                    <i class="bi bi-patch-check me-1" aria-hidden="true"></i>Verify
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/neu-cloud-technology-data-security-seminar.jpg" data-cert-title="Basics of Cloud Technology and Data Security on the Cloud" aria-label="View Basics of Cloud Technology and Data Security on the Cloud certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/neu-cloud-technology-data-security-seminar.jpg" alt="Basics of Cloud Technology and Data Security on the Cloud certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">New Era University</p>
-                <h3 class="h5 card-title">Basics of Cloud Technology and Data Security on the Cloud</h3>
-                <p class="card-text text-body-secondary small">March 27, 2026 · Seminar · Certificate of Participation</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/neu-cloud-technology-data-security-seminar.jpg" data-cert-title="Basics of Cloud Technology and Data Security on the Cloud">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/coursera-visual-elements-ui-design.jpg" data-cert-title="Visual Elements of User Interface Design" aria-label="View Visual Elements of User Interface Design certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/coursera-visual-elements-ui-design.jpg" alt="Visual Elements of User Interface Design certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">Coursera · CalArts</p>
-                <h3 class="h5 card-title">Visual Elements of User Interface Design</h3>
-                <p class="card-text text-body-secondary small">California Institute of the Arts · December 11, 2025</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/coursera-visual-elements-ui-design.jpg" data-cert-title="Visual Elements of User Interface Design">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                  <a class="btn btn-outline-info btn-sm" href="https://coursera.org/verify/62R005RQOJVS">
-                    <i class="bi bi-patch-check me-1" aria-hidden="true"></i>Verify
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-designer-career-path.jpg" data-cert-title="UX Designer Career Path" aria-label="View UX Designer Career Path certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/codecademy-ux-designer-career-path.jpg" alt="UX Designer Career Path certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">Codecademy</p>
-                <h3 class="h5 card-title">UX Designer Career Path</h3>
-                <p class="card-text text-body-secondary small">December 1, 2025 · Credential ID DAE2623C-0</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-designer-career-path.jpg" data-cert-title="UX Designer Career Path">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-design-career-preparedness.jpg" data-cert-title="UX Design Career Preparedness" aria-label="View UX Design Career Preparedness certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/codecademy-ux-design-career-preparedness.jpg" alt="UX Design Career Preparedness certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">Codecademy</p>
-                <h3 class="h5 card-title">UX Design Career Preparedness</h3>
-                <p class="card-text text-body-secondary small">December 1, 2025 · Credential ID 24F84197-4</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/codecademy-ux-design-career-preparedness.jpg" data-cert-title="UX Design Career Preparedness">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col">
-            <div class="card h-100 bg-body-tertiary border-info-subtle rounded-4 shadow-sm overflow-hidden">
-              <button class="btn p-0 border-0 rounded-0" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/asklex-project-management-101.jpg" data-cert-title="Project Management 101: A Young Professional’s Guide" aria-label="View Project Management 101: A Young Professional’s Guide certificate">
-                <div class="ratio ratio-4x3 bg-white">
-                  <img src="certificates/asklex-project-management-101.jpg" alt="Project Management 101: A Young Professional’s Guide certificate" class="object-fit-contain p-2" loading="lazy">
-                </div>
-              </button>
-              <div class="card-body d-flex flex-column">
-                <p class="text-info small fw-semibold mb-1">Ask Lex PH Academy</p>
-                <h3 class="h5 card-title">Project Management 101: A Young Professional’s Guide</h3>
-                <p class="card-text text-body-secondary small">September 30, 2025 · Certification No. PM1AY-093025-2509290035</p>
-                <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button class="btn btn-info btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#certificateModal" data-cert-src="certificates/asklex-project-management-101.jpg" data-cert-title="Project Management 101: A Young Professional’s Guide">
-                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Goals -->
-    <section id="goals" class="bg-body-tertiary py-5 border-top border-info-subtle">
-      <div class="container py-lg-5">
-        <p class="text-info text-uppercase fw-semibold small mb-2">Goals</p>
-        <h2 class="display-6 fw-bold mb-5">Where I'm headed</h2>
-        <div class="row g-4 g-lg-5">
-          <div class="col-md-4">
-            <div class="border-top border-3 border-info pt-4 h-100">
-              <p class="display-6 fw-bold text-info mb-2">01</p>
-              <h3 class="h5 fw-bold">Near term</h3>
-              <p class="text-body-secondary mb-0">Complete a professional portfolio showcasing functional web projects, responsive designs, and practical applications of my HTML, CSS, JavaScript, and programming skills. Continue strengthening my foundations in networking, information security, and cloud technologies.</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="border-top border-3 border-info pt-4 h-100">
-              <p class="display-6 fw-bold text-info mb-2">02</p>
-              <h3 class="h5 fw-bold">Career goal</h3>
-              <p class="text-body-secondary mb-0">Grow into a versatile IT professional with the ability to transform UI/UX designs into responsive, user-friendly websites while developing technical expertise in Cybersecurity and Cloud Computing. I aim to expand my knowledge through hands-on projects, continuous learning, and industry-relevant certifications.</p>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="border-top border-3 border-info pt-4 h-100">
-              <p class="display-6 fw-bold text-info mb-2">03</p>
-              <h3 class="h5 fw-bold">Long term</h3>
-              <p class="text-body-secondary">Establish a successful career in the technology industry, pursuing opportunities in Frontend Development, Cybersecurity, or Cloud Computing. Ultimately, I aspire to become a well-rounded IT professional who can contribute to building secure, scalable, and innovative digital solutions while continuously adapting to emerging technologies.</p>
-              <div class="d-flex flex-wrap gap-2">
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Frontend Development</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Cybersecurity</span>
-                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle">Cloud Computing</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="py-5">
-      <div class="container py-lg-5">
-        <div class="bg-info-subtle border border-info rounded-4 text-center p-4 p-md-5 shadow">
-          <p class="text-info-emphasis text-uppercase fw-semibold small mb-2">Let's connect</p>
-          <h2 class="display-5 fw-bold mb-3">Let's build something secure, scalable, and user-friendly.</h2>
-          <p class="lead text-body-secondary mb-4">Want to work on something together? Reach out on any of these.</p>
-          <div class="d-flex justify-content-center flex-wrap gap-3">
-            <a class="btn btn-info btn-lg fw-semibold px-4" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/">
-              <i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn
-            </a>
-            <a class="btn btn-outline-info btn-lg px-4" href="https://github.com/pjplandich0">
-              <i class="bi bi-github me-2" aria-hidden="true"></i>GitHub
-            </a>
-            <a class="btn btn-outline-info btn-lg px-4" href="https://www.instagram.com/pjlcho/">
-              <i class="bi bi-instagram me-2" aria-hidden="true"></i>Instagram
-            </a>
-            <a class="btn btn-outline-info btn-lg px-4" href="https://www.facebook.com/pjpetinez304/">
-              <i class="bi bi-facebook me-2" aria-hidden="true"></i>Facebook
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
   </main>
 
+
   <div class="modal fade" id="starbucksGalleryModal" tabindex="-1" aria-labelledby="starbucksGalleryModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content bg-body-tertiary border-info-subtle">
+      <div class="modal-content bg-white hairline">
         <div class="modal-header">
           <h2 class="modal-title h5" id="starbucksGalleryModalTitle">Starbucks team gallery</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -798,7 +694,7 @@
 
   <div class="modal fade" id="probeGalleryModal" tabindex="-1" aria-labelledby="probeGalleryModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content bg-body-tertiary border-info-subtle">
+      <div class="modal-content bg-white hairline">
         <div class="modal-header">
           <h2 class="modal-title h5" id="probeGalleryModalTitle">Probe CX team gallery</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -849,7 +745,7 @@
 
   <div class="modal fade" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content bg-body-tertiary border-info-subtle">
+      <div class="modal-content bg-white hairline">
         <div class="modal-header">
           <h2 class="modal-title h5" id="certificateModalTitle">Certificate</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -858,19 +754,19 @@
           <img id="certificateModalImage" class="img-fluid d-block mx-auto" src="" alt="">
         </div>
         <div class="modal-footer">
-          <a id="certificateModalOpen" class="btn btn-outline-info btn-sm" href="#" target="_blank" rel="noopener">
+          <a id="certificateModalOpen" class="btn btn-outline-dark btn-sm" href="#" target="_blank" rel="noopener">
             <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Open full size
           </a>
-          <button type="button" class="btn btn-info btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-dark btn-sm" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <footer class="bg-body-tertiary border-top border-info-subtle text-body-secondary small py-4">
+  <footer class="text-body-secondary small py-4">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
       <p class="mb-0">COPYRIGHT ©2024 | PJL ALL RIGHTS RESERVED</p>
-      <a class="link-info text-decoration-none" href="#home"><i class="bi bi-arrow-up me-1" aria-hidden="true"></i>Back to top</a>
+      <a class="link-dark text-decoration-none" href="#home"><i class="bi bi-arrow-up me-1" aria-hidden="true"></i>Back to top</a>
     </div>
   </footer>
 
@@ -880,7 +776,7 @@
     const navbar = document.getElementById("navbar");
 
     function offsetAnchorsForNavbar() {
-      document.documentElement.style.scrollPaddingTop = `${navbar.offsetHeight}px`;
+      document.documentElement.style.scrollPaddingTop = `${navbar.offsetHeight + 12}px`;
     }
     offsetAnchorsForNavbar();
     window.addEventListener("resize", offsetAnchorsForNavbar);
@@ -903,6 +799,48 @@
       const carousel = bootstrap.Carousel.getOrCreateInstance(document.getElementById("probeGalleryCarousel"));
       carousel.to(index);
     });
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!motionQuery.matches) {
+      const revealTargets = document.querySelectorAll(".hero-copy, .hero-facts, .bring-grid > div, .story-sticky, .story-copy, .year-item, .job, .subject-grid > div, .skill-row, .cert-row > .col, .goal-line, #contact .container");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      revealTargets.forEach((element) => {
+        element.classList.add("reveal");
+        observer.observe(element);
+      });
+
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const stage = document.querySelector(".hero-stage");
+      const portrait = document.querySelector(".hero-portrait");
+      const wash = document.querySelector(".hero-wash");
+      if (finePointer.matches && stage && portrait && wash) {
+        stage.addEventListener("pointermove", (event) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          portrait.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+          portrait.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+          wash.style.setProperty("--mx", `${(-x * 22).toFixed(1)}px`);
+          wash.style.setProperty("--my", `${(-y * 16).toFixed(1)}px`);
+          stage.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+          stage.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+          stage.classList.add("is-lit");
+        });
+        stage.addEventListener("pointerleave", () => {
+          portrait.style.setProperty("--rx", "0deg");
+          portrait.style.setProperty("--ry", "0deg");
+          wash.style.setProperty("--mx", "0px");
+          wash.style.setProperty("--my", "0px");
+          stage.classList.remove("is-lit");
+        });
+      }
+    }
 
     document.getElementById("certificateModal").addEventListener("show.bs.modal", (event) => {
       const { certSrc, certTitle } = event.relatedTarget.dataset;
