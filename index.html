@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PJ Landicho | IT Professional · Frontend · Security · Cloud</title>
-  <link rel="icon" href="inky2.png">
+  <link rel="icon" href="favicon.png" type="image/png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
@@ -13,6 +13,8 @@
       color: #1d1d1f;
       background: #fff;
       -webkit-font-smoothing: antialiased;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
     }
     h1, h2, h3, .display-3, .display-5, .display-6 { letter-spacing: -0.022em; }
     .eyebrow {
@@ -74,7 +76,7 @@
     }
     .hero-wash span:nth-child(3) {
       width: 24rem; height: 24rem; left: 32%; top: 18%;
-      background: radial-gradient(circle, #d8d8de 0%, rgba(216, 216, 222, 0) 70%);
+      background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0) 70%);
       animation-duration: 18s;
       animation-delay: -4s;
     }
@@ -136,7 +138,7 @@
       width: 0.55rem;
       height: 0.55rem;
       border-radius: 50%;
-      background: #1d1d1f;
+      background: var(--accent);
       top: 6%;
       left: calc(50% - 0.275rem);
     }
@@ -158,13 +160,14 @@
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-links a {
-      background-image: linear-gradient(currentColor, currentColor);
+      background-image: linear-gradient(var(--accent), var(--accent));
       background-repeat: no-repeat;
       background-position: 0 100%;
       background-size: 0 1px;
       transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-links a:hover { background-size: 100% 1px; text-decoration: none; }
+    .hero-links a i, .contact-band a i { margin-right: 0.35rem; }
     #navbar .nav-link { position: relative; }
     #navbar .nav-link::after {
       content: "";
@@ -173,7 +176,7 @@
       right: 0.5rem;
       bottom: 0.2rem;
       height: 1px;
-      background: currentColor;
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -183,7 +186,8 @@
     .btn-dark:hover, .btn-outline-dark:hover { translate: 0 -2px; }
     .job::before, .year-item::before { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .job:hover::before { transform: scale(1.7); }
-    .hero-links a { text-decoration: none; }
+    .hero-links a.link-dark, footer a.link-dark { color: #1d1d1f !important; }
+    .hero-links a.link-dark:hover, footer a.link-dark:hover { color: #1d1d1f !important; }
     .stat-grid > div { padding-bottom: 0.25rem; }
     .gallery-grid { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.25rem; }
     .gallery-grid > .btn { width: 8.5rem; flex: 0 0 auto; }
@@ -218,7 +222,7 @@
       left: calc(-1.75rem - 4px);
       top: 0.4rem;
     }
-    .year-item + .year-item { margin-top: 1.35rem; }
+    .job:first-child::before { background: #1d1d1f; }
     .figure-frame { border-radius: 1.25rem; overflow: hidden; background: #f5f5f7; margin-top: 1.25rem; }
     .figure-frame .ratio { --bs-aspect-ratio: 42.857%; }
     .goal-line { display: grid; gap: 0.4rem 2rem; border-top: 1px solid #d2d2d7; padding-top: 1.5rem; }
@@ -250,8 +254,12 @@
     }
     #navbar .container { max-width: 74rem; }
     #navbar .navbar-brand { letter-spacing: -0.03em; color: #1d1d1f; }
+    #navbar .navbar-brand img { display: block; width: 36px; height: 36px; }
     #navbar .nav-link { color: #6e6e73; font-size: 0.8125rem; }
     #navbar .nav-link:hover, #navbar .nav-link.active { color: #1d1d1f; }
+    #navbar .btn-dark { background: var(--accent); border-color: var(--accent); }
+    #navbar .btn-dark:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .btn-dark, .btn-outline-dark { border-radius: 980px; }
     .btn-dark { background: #1d1d1f; border-color: #1d1d1f; }
     .btn-dark:hover { background: #424245; border-color: #424245; }
@@ -292,7 +300,7 @@
 
   <nav class="navbar navbar-expand-lg sticky-top border-bottom hairline" id="navbar">
     <div class="container">
-      <a class="navbar-brand fw-semibold mb-0" href="#home">PJL</a>
+      <a class="navbar-brand mb-0" href="#home"><img src="favicon.png" alt="PJL" width="36" height="36"></a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -330,13 +338,13 @@
             Most of the time I do these things in Quezon City.
           </p>
           <p class="hero-links mb-0">
-            <a class="link-dark" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/">LinkedIn</a>
+            <a class="link-dark" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
             <span class="text-body-secondary mx-2">·</span>
-            <a class="link-dark" href="https://github.com/pjplandich0">GitHub</a>
+            <a class="link-dark" href="https://github.com/pjplandich0"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
             <span class="text-body-secondary mx-2">·</span>
-            <a class="link-dark" href="https://www.instagram.com/pjlcho/">Instagram</a>
+            <a class="link-dark" href="https://www.instagram.com/pjlcho/"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
             <span class="text-body-secondary mx-2">·</span>
-            <a class="link-dark" href="https://www.facebook.com/pjpetinez304/">Facebook</a>
+            <a class="link-dark" href="https://www.facebook.com/pjpetinez304/"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
           </p>
           <div class="hero-facts">
             <p><span class="fw-semibold d-block">3+ yrs</span><span class="text-body-secondary small">IT support</span></p>
@@ -632,10 +640,10 @@
           <h2 class="display-5 fw-semibold mb-3 mx-auto" style="max-width: 18ch;">Let's build something secure, scalable, and user-friendly.</h2>
           <p class="mb-4" style="color: #a1a1a6;">Want to work on something together? Reach out on any of these.</p>
           <div class="d-flex flex-wrap gap-2 justify-content-center">
-            <a class="btn btn-dark fw-semibold px-4" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/">LinkedIn</a>
-            <a class="btn btn-outline-dark px-4" href="https://github.com/pjplandich0">GitHub</a>
-            <a class="btn btn-outline-dark px-4" href="https://www.instagram.com/pjlcho/">Instagram</a>
-            <a class="btn btn-outline-dark px-4" href="https://www.facebook.com/pjpetinez304/">Facebook</a>
+            <a class="btn btn-dark fw-semibold px-4" href="https://www.linkedin.com/in/paolo-landicho-0678a0bb/"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            <a class="btn btn-outline-dark px-4" href="https://github.com/pjplandich0"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+            <a class="btn btn-outline-dark px-4" href="https://www.instagram.com/pjlcho/"><i class="bi bi-instagram" aria-hidden="true"></i>Instagram</a>
+            <a class="btn btn-outline-dark px-4" href="https://www.facebook.com/pjpetinez304/"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
           </div>
       </div>
     </section>
