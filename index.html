@@ -252,6 +252,16 @@
       background: rgba(255, 255, 255, 0.86);
       backdrop-filter: saturate(180%) blur(20px);
     }
+    #navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: var(--read, 0%);
+      background: var(--accent);
+      pointer-events: none;
+    }
     #navbar .container { max-width: 74rem; }
     #navbar .navbar-brand { letter-spacing: -0.03em; color: #1d1d1f; }
     #navbar .navbar-brand img { display: block; width: 36px; height: 36px; }
@@ -289,9 +299,147 @@
       .reveal { opacity: 1; translate: none; transition: none; }
       .portrait-lg:hover, .figure-frame:hover img, .gallery-grid .btn:hover img { transform: none; }
       .hero-wash span, .hero-ring { animation: none; }
-      .hero-stage::after, .hero-wash, .hero-portrait, .hero-links a, #navbar .nav-link::after, .job::before { transition: none; }
+      .hero-stage::after, .hero-wash, .hero-portrait, .hero-links a, #navbar .nav-link::after, .job::before, .bring-grid > div, .bring-grid > div .display-6, .story-copy .timeline::after, .skill-row, .goal-line, .cert-row article > div > button:first-child, #education .subject-grid::before, #education .subject-grid > div, .contact-band::before, .duty-list li { transition: none; }
+      #education .subject-grid::before, .contact-band::before { opacity: 0; }
+      .cert-row article > div > button:first-child { transform: none; }
       .btn-dark:hover, .btn-outline-dark:hover { translate: none; }
     }
+    .picker { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .picker button {
+      appearance: none;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      color: #1d1d1f;
+      border-radius: 980px;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      padding: 0.42rem 0.85rem;
+    }
+    .picker button.is-on { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+    .picker button:hover { border-color: #1d1d1f; }
+    .bring-grid > div {
+      border-radius: 1.15rem;
+      padding: 1rem 1.1rem 1.15rem;
+      cursor: pointer;
+      transition: background-color 0.45s ease, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bring-grid > div.is-on { background: #f5f5f7; }
+    .bring-grid > div .display-6 {
+      display: inline-block;
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0 2px;
+      transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bring-grid > div.is-on .display-6 { background-size: 100% 2px; }
+    .story-copy .timeline { --fill: 0; }
+    .story-copy .timeline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 1px;
+      height: calc((100% - 0.85rem) * var(--fill));
+      background: #1d1d1f;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-copy .year-item { cursor: pointer; padding-bottom: 0.85rem; }
+    .story-copy .year-item.is-on::before { transform: scale(1.8); }
+    .story-copy .year-item.is-on .text-body-secondary { color: #1d1d1f !important; }
+    .skill-row.is-quiet { opacity: 0.22; }
+    .goal-line {
+      cursor: pointer;
+      border-radius: 1rem;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      transition: background-color 0.4s ease, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .goal-line.is-on { background: #f5f5f7; }
+    .cert-row article > div > button:first-child {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bring-grid > div:focus-visible,
+    .story-copy .year-item:focus-visible,
+    .goal-line:focus-visible,
+    .subject-grid > div:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .gallery-grid { scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .gallery-grid::-webkit-scrollbar { display: none; }
+    .gallery-grid > .btn { scroll-snap-align: start; }
+    .gallery-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.85rem; }
+    .gallery-nav button {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      color: #1d1d1f;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      line-height: 1;
+    }
+    .gallery-nav button:hover { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+    .gallery-rail { flex: 1; height: 2px; background: #e8e8ed; border-radius: 99px; overflow: hidden; }
+    .gallery-rail span { display: block; height: 100%; width: 0; background: #1d1d1f; }
+    .duty-list li {
+      border-radius: 0.65rem;
+      padding: 0.35rem 0.6rem;
+      margin-left: -0.6rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .duty-list li.is-on { background: #f5f5f7; color: #1d1d1f; }
+    #education .subject-grid { position: relative; }
+    #education .subject-grid::before {
+      content: "";
+      position: absolute;
+      width: 24rem;
+      height: 24rem;
+      left: var(--lx, 50%);
+      top: var(--ly, 40%);
+      translate: -50% -50%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f5f5f7 0%, rgba(245, 245, 247, 0) 68%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #education .subject-grid.is-lit::before { opacity: 1; }
+    #education .subject-grid > div {
+      position: relative;
+      z-index: 1;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: background-color 0.4s ease, opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #education .subject-grid.is-held > div { opacity: 0.38; }
+    #education .subject-grid.is-held > div.is-on { opacity: 1; background: #f5f5f7; }
+    .cert-dots { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.75rem 0 1.35rem; }
+    .cert-dots button {
+      width: 1.7rem;
+      height: 0.28rem;
+      border: 0;
+      border-radius: 99px;
+      background: #d2d2d7;
+      padding: 0;
+    }
+    .cert-dots button.is-on { background: #1d1d1f; }
+    .contact-band { position: relative; overflow: hidden; }
+    .contact-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(16rem circle at var(--cx, 50%) var(--cy, 45%), rgba(255, 255, 255, 0.14), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .contact-band.is-lit::before { opacity: 1; }
+    .contact-band .container { position: relative; z-index: 1; }
     .modal { z-index: 2000 !important; }
     .modal-backdrop { z-index: 1990 !important; }
   </style>
@@ -347,9 +495,9 @@
             <a class="link-dark" href="https://www.facebook.com/pjpetinez304/"><i class="bi bi-facebook" aria-hidden="true"></i>Facebook</a>
           </p>
           <div class="hero-facts">
-            <p><span class="fw-semibold d-block">3+ yrs</span><span class="text-body-secondary small">IT support</span></p>
-            <p><span class="fw-semibold d-block">6</span><span class="text-body-secondary small">Certifications</span></p>
-            <p><span class="fw-semibold d-block">6</span><span class="text-body-secondary small">Core subjects</span></p>
+            <p><span class="fw-semibold d-block" data-count="3" data-suffix="+ yrs">3+ yrs</span><span class="text-body-secondary small">IT support</span></p>
+            <p><span class="fw-semibold d-block" data-count="6">6</span><span class="text-body-secondary small">Certifications</span></p>
+            <p><span class="fw-semibold d-block" data-count="6">6</span><span class="text-body-secondary small">Core subjects</span></p>
             <p><span class="fw-semibold d-block">BSIT</span><span class="text-body-secondary small">New Era University</span></p>
           </div>
         </div>
@@ -409,7 +557,12 @@
     <section id="experience" class="py-5 border-top hairline">
       <div class="container">
         <p class="eyebrow mb-2">Experience</p>
-        <h2 class="display-6 fw-semibold mb-5">Where I've worked</h2>
+        <h2 class="display-6 fw-semibold mb-4">Where I've worked</h2>
+        <div class="picker role-switch mb-5" role="tablist" aria-label="Roles">
+          <button type="button" class="is-on" role="tab" aria-selected="true">Barista</button>
+          <button type="button" role="tab" aria-selected="false">IT Helpdesk Analyst</button>
+          <button type="button" role="tab" aria-selected="false">Technical Advisor I</button>
+        </div>
         <div class="timeline">
 
         <article class="job">
@@ -434,6 +587,11 @@
             <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="6" aria-label="View Starbucks partners after a session"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-7.jpg" alt="Starbucks partners posing after a session" class="object-fit-cover" loading="lazy"></div></button>
             <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#starbucksGalleryModal" data-gallery-index="7" aria-label="View Starbucks coffee bag tasting photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/starbucks-gallery-8.jpg" alt="Partners reviewing a coffee bag during a tasting" class="object-fit-cover" loading="lazy"></div></button>
           </div>
+          <div class="gallery-nav">
+            <button type="button" class="gallery-prev" aria-label="Previous Starbucks photo"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <div class="gallery-rail" aria-hidden="true"><span></span></div>
+            <button type="button" class="gallery-next" aria-label="Next Starbucks photo"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
           </div>
         </article>
 
@@ -449,7 +607,7 @@
             </div>
           </div>
           <h4 class="h6 eyebrow mt-4 mb-3">Key accountabilities</h4>
-            <ul class="text-body-secondary ps-3">
+            <ul class="duty-list text-body-secondary ps-3">
             <li class="mb-2">Operate tests on faulty POS, ACO, virtual machine, desktop, and laptop software and hardware, and analyse technical problems to provide the relevant fix</li>
             <li class="mb-2">Support Head Office users on all applications, including logins, password resets, and authenticator setup</li>
             <li class="mb-2">Coordinate with support groups when a store goes offline so repairs are provided in a timely manner and the store is trading again</li>
@@ -474,6 +632,11 @@
             <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="3" aria-label="View Probe CX red shirt team photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-4.jpg" alt="Probe CX team in matching red shirts" class="object-fit-cover" loading="lazy"></div></button>
             <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="4" aria-label="View Probe CX team photo by the office door"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-5.jpg" alt="Probe CX team posing near the office door" class="object-fit-cover" loading="lazy"></div></button>
             <button class="btn p-0 border-0" type="button" data-bs-toggle="modal" data-bs-target="#probeGalleryModal" data-gallery-index="5" aria-label="View Probe CX operations floor photo"><div class="ratio ratio-1x1 rounded-4 overflow-hidden"><img src="experience/probe-cx-gallery-6.jpg" alt="Probe CX team on the operations floor" class="object-fit-cover" loading="lazy"></div></button>
+          </div>
+          <div class="gallery-nav">
+            <button type="button" class="gallery-prev" aria-label="Previous Probe CX photo"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <div class="gallery-rail" aria-hidden="true"><span></span></div>
+            <button type="button" class="gallery-next" aria-label="Next Probe CX photo"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
           </div>
           </div>
         </article>
@@ -520,6 +683,14 @@
         <p class="eyebrow mb-2">Skills</p>
         <h2 class="display-6 fw-semibold mb-3">My toolkit</h2>
         <p class="text-body-secondary mb-4" style="max-width: 36rem;">A mix of hands-on IT operations from the job and design and development skills from study and certifications.</p>
+        <div class="picker mb-4" role="tablist" aria-label="Skill groups">
+          <button type="button" class="is-on" role="tab" aria-selected="true">All</button>
+          <button type="button" role="tab" aria-selected="false">Frontend</button>
+          <button type="button" role="tab" aria-selected="false">UX and UI design</button>
+          <button type="button" role="tab" aria-selected="false">IT infrastructure</button>
+          <button type="button" role="tab" aria-selected="false">Support and testing</button>
+          <button type="button" role="tab" aria-selected="false">Programming and data</button>
+        </div>
         <div class="skill-row"><h3 class="h6 fw-semibold mb-3">Frontend</h3><div class="d-flex flex-wrap gap-2"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">Responsive layouts</span><span class="chip">Flexbox</span><span class="chip">Hover states and animation</span><span class="chip">JavaScript · learning</span></div></div>
         <div class="skill-row"><h3 class="h6 fw-semibold mb-3">UX and UI design</h3><div class="d-flex flex-wrap gap-2"><span class="chip">UX design</span><span class="chip">UI design</span><span class="chip">Visual design</span><span class="chip">Design thinking</span><span class="chip">Lean product development</span><span class="chip">Graphic design basics</span></div></div>
         <div class="skill-row"><h3 class="h6 fw-semibold mb-3">IT infrastructure</h3><div class="d-flex flex-wrap gap-2"><span class="chip">Active Directory</span><span class="chip">Network</span><span class="chip">Servers</span><span class="chip">Domain Name System (DNS)</span><span class="chip">Hyper-V</span><span class="chip">Identity and Access Management (IAM)</span><span class="chip">IDM</span></div></div>
@@ -532,6 +703,14 @@
       <div class="container">
         <p class="eyebrow mb-2">Certifications</p>
         <h2 class="display-6 fw-semibold mb-4">Always learning</h2>
+        <div class="cert-dots" role="tablist" aria-label="Certificates">
+          <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="NoSQL and DBaaS 101"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Basics of Cloud Technology and Data Security on the Cloud"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Visual Elements of User Interface Design"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="UX Designer Career Path"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="UX Design Career Preparedness"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Project Management 101: A Young Professional’s Guide"></button>
+        </div>
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 g-xl-5 cert-row">
           <article class="col">
             <div class="d-flex flex-column gap-3 border-top hairline pt-3">
@@ -936,6 +1115,291 @@
         }).observe(stage);
         requestAnimationFrame(drawField);
       }
+    }
+
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    const bringCards = [...document.querySelectorAll(".bring-grid > div")];
+    function selectBring(index) {
+      bringCards.forEach((card, i) => {
+        const on = i === index;
+        card.classList.toggle("is-on", on);
+        card.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    bringCards.forEach((card, index) => {
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-pressed", "false");
+      card.addEventListener("click", () => selectBring(index));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectBring(index);
+        }
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = event.key === "ArrowRight"
+          ? (index + 1) % bringCards.length
+          : (index + bringCards.length - 1) % bringCards.length;
+        selectBring(next);
+        bringCards[next].focus();
+      });
+    });
+
+    const years = [...document.querySelectorAll(".story-copy .year-item")];
+    const storyLine = document.querySelector(".story-copy .timeline");
+    function selectYear(index) {
+      years.forEach((year, i) => {
+        const on = i === index;
+        year.classList.toggle("is-on", on);
+        if (on) year.setAttribute("aria-current", "step");
+        else year.removeAttribute("aria-current");
+      });
+      if (!storyLine || !years.length) return;
+      const reach = years[index].offsetTop + 10;
+      const span = Math.max(storyLine.clientHeight - 16, 1);
+      storyLine.style.setProperty("--fill", Math.min(1, reach / span).toFixed(3));
+    }
+    let yearLock = 0;
+    years.forEach((year, index) => {
+      year.tabIndex = 0;
+      year.setAttribute("role", "button");
+      year.addEventListener("click", () => {
+        yearLock = performance.now();
+        selectYear(index);
+        year.scrollIntoView({ behavior: motionQuery.matches ? "auto" : "smooth", block: "center" });
+      });
+      year.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectYear(index);
+        }
+      });
+    });
+    if (years.length) {
+      const watchYears = new IntersectionObserver((entries) => {
+        if (performance.now() - yearLock < 800) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        selectYear(years.indexOf(visible.target));
+      }, { rootMargin: "-35% 0px -40% 0px", threshold: 0.2 });
+      years.forEach((year) => watchYears.observe(year));
+    }
+
+    const jobs = [...document.querySelectorAll("#experience .job")];
+    const roleButtons = [...document.querySelectorAll(".role-switch button")];
+    let roleLock = 0;
+    function selectRole(index) {
+      roleButtons.forEach((button, i) => {
+        const on = i === index;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    roleButtons.forEach((button, index) => {
+      if (index === 0) button.classList.add("is-on");
+      button.addEventListener("click", () => {
+        roleLock = performance.now();
+        selectRole(index);
+        jobs[index]?.scrollIntoView({ behavior: motionQuery.matches ? "auto" : "smooth", block: "start" });
+      });
+    });
+    if (jobs.length) {
+      const watchJobs = new IntersectionObserver((entries) => {
+        if (performance.now() - roleLock < 800) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        selectRole(jobs.indexOf(visible.target));
+      }, { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.4] });
+      jobs.forEach((job) => watchJobs.observe(job));
+    }
+
+    const skillButtons = [...document.querySelectorAll("#skills .picker button")];
+    const skillRows = [...document.querySelectorAll("#skills .skill-row")];
+    function selectSkill(index) {
+      skillButtons.forEach((button, i) => {
+        const on = i === index;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      skillRows.forEach((row, i) => row.classList.toggle("is-quiet", index !== 0 && i !== index - 1));
+    }
+    skillButtons.forEach((button, index) => {
+      if (index === 0) button.classList.add("is-on");
+      button.addEventListener("click", () => selectSkill(index));
+    });
+
+    const goals = [...document.querySelectorAll(".goal-line")];
+    function selectGoal(index) {
+      goals.forEach((goal, i) => {
+        const on = i === index;
+        goal.classList.toggle("is-on", on);
+        goal.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    goals.forEach((goal, index) => {
+      goal.tabIndex = 0;
+      goal.setAttribute("role", "button");
+      goal.setAttribute("aria-pressed", "false");
+      goal.addEventListener("click", () => selectGoal(index));
+      goal.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectGoal(index);
+        }
+      });
+    });
+
+    function paintRead() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? window.scrollY / max : 0;
+      navbar.style.setProperty("--read", `${(ratio * 100).toFixed(2)}%`);
+    }
+    paintRead();
+    window.addEventListener("scroll", paintRead, { passive: true });
+    window.addEventListener("resize", paintRead);
+
+    if (!motionQuery.matches) {
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const fact = entry.target;
+          const target = Number(fact.dataset.count);
+          const suffix = fact.dataset.suffix || "";
+          const start = performance.now();
+          function tick(now) {
+            const t = Math.min(1, (now - start) / 900);
+            const eased = 1 - Math.pow(1 - t, 3);
+            fact.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          countObserver.unobserve(fact);
+        });
+      }, { threshold: 0.7 });
+      document.querySelectorAll("[data-count]").forEach((fact) => countObserver.observe(fact));
+    }
+
+    document.querySelectorAll(".gallery-grid").forEach((grid) => {
+      const nav = grid.nextElementSibling;
+      const bar = nav?.querySelector(".gallery-rail span");
+      if (!nav || !bar) return;
+      const paint = () => {
+        const max = grid.scrollWidth - grid.clientWidth;
+        bar.style.width = `${max > 0 ? (grid.scrollLeft / max) * 100 : 100}%`;
+      };
+      const step = () => grid.clientWidth < 500 ? 148 : 160;
+      nav.querySelector(".gallery-prev").addEventListener("click", () => {
+        grid.scrollBy({ left: -step(), behavior: motionQuery.matches ? "auto" : "smooth" });
+      });
+      nav.querySelector(".gallery-next").addEventListener("click", () => {
+        grid.scrollBy({ left: step(), behavior: motionQuery.matches ? "auto" : "smooth" });
+      });
+      grid.addEventListener("scroll", paint, { passive: true });
+      paint();
+    });
+
+    document.querySelectorAll(".duty-list li").forEach((item) => {
+      item.addEventListener("click", () => {
+        const on = item.classList.contains("is-on");
+        item.parentElement.querySelectorAll("li").forEach((line) => line.classList.remove("is-on"));
+        item.classList.toggle("is-on", !on);
+      });
+    });
+
+    const subjects = [...document.querySelectorAll("#education .subject-grid > div")];
+    const subjectGrid = document.querySelector("#education .subject-grid");
+    function selectSubject(index) {
+      subjects.forEach((subject, i) => {
+        const on = i === index;
+        subject.classList.toggle("is-on", on);
+        subject.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      subjectGrid?.classList.toggle("is-held", index >= 0);
+    }
+    subjects.forEach((subject, index) => {
+      subject.tabIndex = 0;
+      subject.setAttribute("role", "button");
+      subject.setAttribute("aria-pressed", "false");
+      subject.addEventListener("click", () => selectSubject(subject.classList.contains("is-on") ? -1 : index));
+      subject.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          subject.click();
+        }
+      });
+    });
+
+    const certs = [...document.querySelectorAll(".cert-row > .col")];
+    const certDots = [...document.querySelectorAll(".cert-dots button")];
+    let certLock = 0;
+    function selectCert(index) {
+      certDots.forEach((dot, i) => {
+        const on = i === index;
+        dot.classList.toggle("is-on", on);
+        dot.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    certDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        certLock = performance.now();
+        selectCert(index);
+        certs[index]?.scrollIntoView({ behavior: motionQuery.matches ? "auto" : "smooth", block: "center" });
+      });
+    });
+    if (certs.length) {
+      const watchCerts = new IntersectionObserver((entries) => {
+        if (performance.now() - certLock < 800) return;
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        selectCert(certs.indexOf(visible.target));
+      }, { rootMargin: "-30% 0px -40% 0px", threshold: 0.35 });
+      certs.forEach((cert) => watchCerts.observe(cert));
+    }
+
+    const contact = document.getElementById("contact");
+    if (!motionQuery.matches && finePointer.matches) {
+      if (subjectGrid) {
+        subjectGrid.addEventListener("pointermove", (event) => {
+          const box = subjectGrid.getBoundingClientRect();
+          subjectGrid.style.setProperty("--lx", `${event.clientX - box.left}px`);
+          subjectGrid.style.setProperty("--ly", `${event.clientY - box.top}px`);
+          subjectGrid.classList.add("is-lit");
+        });
+        subjectGrid.addEventListener("pointerleave", () => subjectGrid.classList.remove("is-lit"));
+      }
+      if (contact) {
+        contact.addEventListener("pointermove", (event) => {
+          const box = contact.getBoundingClientRect();
+          contact.style.setProperty("--cx", `${event.clientX - box.left}px`);
+          contact.style.setProperty("--cy", `${event.clientY - box.top}px`);
+          contact.classList.add("is-lit");
+        });
+        contact.addEventListener("pointerleave", () => contact.classList.remove("is-lit"));
+      }
+    }
+
+    if (!motionQuery.matches && finePointer.matches) {
+      document.querySelectorAll(".cert-row article > div > button:first-child").forEach((shot) => {
+        shot.addEventListener("pointermove", (event) => {
+          const box = shot.getBoundingClientRect();
+          const x = (event.clientX - box.left) / box.width - 0.5;
+          const y = (event.clientY - box.top) / box.height - 0.5;
+          shot.style.setProperty("--ry", `${(x * 7).toFixed(2)}deg`);
+          shot.style.setProperty("--rx", `${(-y * 5).toFixed(2)}deg`);
+        });
+        shot.addEventListener("pointerleave", () => {
+          shot.style.setProperty("--rx", "0deg");
+          shot.style.setProperty("--ry", "0deg");
+        });
+      });
     }
 
     document.getElementById("certificateModal").addEventListener("show.bs.modal", (event) => {
